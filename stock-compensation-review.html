@@ -9,7 +9,7 @@
 <script>window.SKYVIEW_PAGE = { company: 'concentrated-stock', page_type: 'qualifier', meta: true };</script>
 <script src="/analytics.js" defer></script>
 <title>A plan for your company stock | Skyview Financial Group</title>
-<meta name="description" content="A custom concentrated stock strategy built around your grants, your tax picture and a realistic schedule for diversifying company stock.">
+<meta name="description" content="Book a free concentrated stock review: your grants, your tax picture and a realistic schedule for diversifying company stock.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,6 +70,7 @@ h1{font-size:clamp(32px,4.6vw,54px);line-height:1.06;letter-spacing:-.025em;font
 .err{color:var(--warn);font-size:14px;margin:10px 0 0;min-height:1em}
 .fine{font-size:12.5px;color:var(--muted);margin:14px 0 0;line-height:1.5}
 .how{margin-top:6px}.how-q{font-weight:600;margin:6px 0 8px}.how .opt{margin-bottom:8px}.callalt{margin:14px 0 6px;text-align:center}.callalt label{display:grid;gap:4px;text-align:left;margin:10px 0;font-size:14px;font-weight:600}.callalt input{font:inherit;font-weight:400;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.callalt .btn{width:100%}
+.trust{font-size:13.5px;font-weight:600;color:var(--blue-ink);margin:-8px 0 14px}
 .tidycal-wrap{min-height:540px;margin:0 -12px}
 .band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:56px 0}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
@@ -120,7 +121,7 @@ h1{font-size:clamp(32px,4.6vw,54px);line-height:1.06;letter-spacing:-.025em;font
 <div class="wrap hero">
   <div>
     <h1 id="h1">Is your company stock most of your net worth?</h1>
-    <p class="lede">Get a custom concentrated stock strategy from a Skyview advisor (CFP®, CPWA®, CIMA®): your grants, your tax picture and a realistic schedule for diversifying.</p>
+    <p class="lede">Book a free review with a Skyview advisor (CFP®, CPWA®, CIMA®). We'll look at your grants, your tax picture and a realistic schedule for diversifying.</p>
     <ul class="points">
       <li>How cost basis, holding period and vest dates shape the order you diversify in</li>
       <li>What the tax bill looks like this year and next, before you sell anything</li>
@@ -142,9 +143,9 @@ h1{font-size:clamp(32px,4.6vw,54px);line-height:1.06;letter-spacing:-.025em;font
 
 <section class="band"><div class="wrap cols">
   <div><h3>What we look at</h3><p>Your RSU, option and ESPP history, current holdings, cost basis and the next 24 months of vests.</p></div>
-  <div><h3>What you leave with</h3><p>A custom concentrated stock strategy: your concentration risk, an estimated tax range for diversifying, and two or three paths to consider.</p></div>
+  <div><h3>What we cover on the call</h3><p>Your concentration risk, an estimated tax range for diversifying, and two or three paths to consider.</p></div>
   <div><h3>What it costs</h3><p>Nothing. We are a fee only fiduciary. We do not sell products or earn commissions.</p></div>
-  <div class="cta-row"><a class="cta" href="#qcard" data-cta>Get my custom strategy</a><p class="cta-note">Five questions, about a minute. If it's a fit, you choose a time on the next screen.</p></div>
+  <div class="cta-row"><a class="cta" href="#qcard" data-cta>Book my free stock review</a><p class="cta-note">Three quick questions, then pick a time that works for you.</p></div>
 </div></section>
 
 <section class="wrap creds">
@@ -156,9 +157,9 @@ h1{font-size:clamp(32px,4.6vw,54px);line-height:1.06;letter-spacing:-.025em;font
     <div><b>Fidelity and Schwab</b><p>Your assets stay in your name at a major independent custodian.</p></div>
   </div>
 </section>
-<div class="wrap cta-row" style="padding-bottom:48px"><a class="cta" href="#qcard" data-cta>Get my custom strategy</a><p class="cta-note">Five questions, about a minute. If it's a fit, you choose a time on the next screen.</p></div>
+<div class="wrap cta-row" style="padding-bottom:48px"><a class="cta" href="#qcard" data-cta>Book my free stock review</a><p class="cta-note">Three quick questions, then pick a time that works for you.</p></div>
 </main>
-<div class="sticky" id="sticky"><a class="cta" href="#qcard" data-cta>Get my custom strategy</a></div>
+<div class="sticky" id="sticky"><a class="cta" href="#qcard" data-cta>Book my free stock review</a></div>
 
 <footer class="wrap disc">
   <p>Skyview Financial Group, LLC is an investment adviser registered with the U.S. Securities and Exchange Commission, located in Ponte Vedra Beach, FL. Investment advisory services are offered through Skyview Financial Group. Custody services provided by Fidelity Brokerage Services LLC and Charles Schwab &amp; Co., Inc., Members FINRA/SIPC, and/or other qualified custodians. Registration with the SEC or any state securities authority does not imply a certain level of skill or training. Information provided on this website is for general informational and educational purposes only and should not be construed as personalized investment, legal, tax, or accounting advice. Skyview Financial Group, LLC does not provide legal or tax advice.</p>
@@ -174,8 +175,6 @@ h1{font-size:clamp(32px,4.6vw,54px);line-height:1.06;letter-spacing:-.025em;font
       opts: ['RSUs (vested or unvested)', 'Stock options (ISOs or NQSOs)', 'ESPP shares', 'Restricted stock or founder shares', 'Shares from a past grant or IPO'] },
     { id: 'conc', q: 'Roughly how much of your net worth is in that one company?', help: 'A best guess is fine.',
       opts: ['Under 10%', '10% to 25%', '25% to 50%', 'Over 50%'], meter: [8, 18, 38, 72] },
-    { id: 'goal', q: 'What matters most to you right now?', help: 'Pick the one that is most pressing.',
-      opts: ['Reduce my single stock risk', 'Manage taxes on vesting or exercise', 'Plan around a departure, acquisition or IPO', 'Retire earlier or on my own terms'] },
     { id: 'assets', q: 'What are your total investable assets, including company stock?', help: 'Excludes your home.',
       opts: ['Under $1 million', '$1 million to $3 million', '$3 million to $10 million', 'Over $10 million'] },
     { id: 'contact', contact: true, q: 'Where should we send your meeting details?', help: 'Used only to schedule and prepare for your call.' }
@@ -327,6 +326,7 @@ h1{font-size:clamp(32px,4.6vw,54px);line-height:1.06;letter-spacing:-.025em;font
     var link = 'https://tidycal.com/' + path + '?name=' + encodeURIComponent(nm) + '&email=' + encodeURIComponent(contact.email || '');
     card.innerHTML = '<h2>' + (fit ? 'You are a good fit, ' + esc(contact.first) + '. Pick a time.' : 'Thanks, ' + esc(contact.first) + '. Pick a time.') + '</h2>' +
       '<p class="help">30 minutes by phone or video. Times are shown in your time zone.</p>' +
+      '<p class="trust">30+ years advising executives · Fee only fiduciary · No cost, nothing to sign</p>' +
       '<div class="tidycal-wrap"><div class="tidycal-embed" data-path="' + esc(path) + '" data-name="' + esc(nm) + '" data-email="' + esc(contact.email) + '"></div></div>' +
       '<div class="callalt"><button type="button" class="link" id="wantcall">Prefer a phone call instead? Request a call from an advisor</button>' +
       '<div id="callbox" hidden><label>Best number to reach you<input id="f-phone2" type="tel" autocomplete="tel" value="' + esc(contact.phone) + '"></label>' +

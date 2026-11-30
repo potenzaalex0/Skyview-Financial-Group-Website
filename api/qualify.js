@@ -134,6 +134,19 @@ const OPEN = {
   'Retire earlier or on my own terms': () => 'Open with the finish line: "If the stock were already diversified, what year would you stop working?" Then work back to a selling schedule.',
 };
 
+// Signs the contact details may be fake: a bare first-name Gmail/Yahoo/etc.,
+// a phone that is too short or one repeated digit, or a filler company name.
+function contactFlags(c) {
+  const f = [];
+  const local = (c.email.split('@')[0] || ''), dom = (c.email.split('@')[1] || '');
+  if (/^(gmail|yahoo|hotmail|outlook|aol|icloud)\.com$/.test(dom) && /^[a-z]{2,12}$/.test(local) && local === (c.first || '').toLowerCase()) f.push(`email is just their first name at ${dom}`);
+  if (/^(test|asdf|none|na|noemail|fake|abc)/.test(local)) f.push('email looks like a placeholder');
+  const d = (c.phone || '').replace(/\D/g, '');
+  if (c.phone && (d.length < 10 || /^(\d)\1+$/.test(d.slice(-10)) || /^(\d{3})?(555|000)/.test(d.slice(-10)))) f.push('phone number looks invalid');
+  if (c.company && (/^[\d\W_]+$/.test(c.company) || /^(n\/?a|none|test|asdf|x+)$/i.test(c.company))) f.push(`company "${c.company}" looks like filler`);
+  return f;
+}
+
 function briefing(a, c, q) {
   const has = (p) => a.holdings.some((h) => h.startsWith(p));
   const objections = [];
@@ -151,7 +164,9 @@ function briefing(a, c, q) {
   if (c.state === 'Other') before.push('Out of footprint: confirm notice filing status for their state before giving advice.');
   if (c.sms) before.push('Opted in to a text reminder: text 2 hours before from the work number. "Reply YES to confirm."');
 
+  const flags = contactFlags(c);
   return [
+    ...(flags.length ? [`CONTACT INFO MAY BE FAKE: ${flags.join('; ')}. Verify before spending time on this one.`, ''] : []),
     `FIT: ${q.qualified ? 'QUALIFIED' : 'NOT QUALIFIED'} (assets ${q.assetsOk ? 'ok' : 'below $1M'})`,
     '',
     `Name: ${c.first} ${c.last}`,
