@@ -71,6 +71,7 @@ h1{font-size:clamp(32px,4.6vw,54px);line-height:1.06;letter-spacing:-.025em;font
 .fine{font-size:12.5px;color:var(--muted);margin:14px 0 0;line-height:1.5}
 .how{margin-top:6px}.how-q{font-weight:600;margin:6px 0 8px}.how .opt{margin-bottom:8px}.callalt{margin:14px 0 6px;text-align:center}.callalt label{display:grid;gap:4px;text-align:left;margin:10px 0;font-size:14px;font-weight:600}.callalt input{font:inherit;font-weight:400;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.callalt .btn{width:100%}
 .trust{font-size:13.5px;font-weight:600;color:var(--blue-ink);margin:-8px 0 14px}
+.direct{font-size:15px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 14px}
 .tidycal-wrap{min-height:540px;margin:0 -12px}
 .band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:56px 0}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
@@ -181,7 +182,7 @@ h1{font-size:clamp(32px,4.6vw,54px);line-height:1.06;letter-spacing:-.025em;font
   ];
   var card = document.getElementById('qcard');
   var fallback = card.getAttribute('data-fallback-email');
-  var step = 0, a = {}, contact = {}, wantsCall = false;
+  var step = 0, a = {}, contact = {}, wantsCall = false, flagged = false;
 
   // Funnel tracking (GA4 + Meta custom events). Each fires once per page view,
   // so GA4 can show exactly where visitors stop: view > start > each step > contact > lead.
@@ -304,7 +305,10 @@ h1{font-size:clamp(32px,4.6vw,54px);line-height:1.06;letter-spacing:-.025em;font
     fetch('/api/qualify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || ''); return d; }); })
       .then(function (d) {
-        track('stock_review_lead', { qualified: d.qualified ? 'yes' : 'no', callback: wantsCall ? 'yes' : 'no', leads: 1 });
+        flagged = !!d.flagged;
+        // Fake-looking contact info: log it in GA4 under a separate name, never as a Meta Lead.
+        if (flagged) track('stock_review_lead_flagged', { qualified: d.qualified ? 'yes' : 'no' });
+        else track('stock_review_lead', { qualified: d.qualified ? 'yes' : 'no', callback: wantsCall ? 'yes' : 'no', leads: 1 });
         if (wantsCall) { track('stock_review_callback', { qualified: d.qualified ? 'yes' : 'no' }); renderCall(); }
         else renderBook(d.qualified);
       })
@@ -327,6 +331,7 @@ h1{font-size:clamp(32px,4.6vw,54px);line-height:1.06;letter-spacing:-.025em;font
     card.innerHTML = '<h2>' + (fit ? 'You are a good fit, ' + esc(contact.first) + '. Pick a time.' : 'Thanks, ' + esc(contact.first) + '. Pick a time.') + '</h2>' +
       '<p class="help">30 minutes by phone or video. Times are shown in your time zone.</p>' +
       '<p class="trust">30+ years advising executives · Fee only fiduciary · No cost, nothing to sign</p>' +
+      (flagged ? '<p class="direct">Thanks. To talk with an advisor directly, call <a href="tel:+18884060444">(888) 406-0444</a>. Or pick a time below.</p>' : '') +
       '<div class="tidycal-wrap"><div class="tidycal-embed" data-path="' + esc(path) + '" data-name="' + esc(nm) + '" data-email="' + esc(contact.email) + '"></div></div>' +
       '<div class="callalt"><button type="button" class="link" id="wantcall">Prefer a phone call instead? Request a call from an advisor</button>' +
       '<div id="callbox" hidden><label>Best number to reach you<input id="f-phone2" type="tel" autocomplete="tel" value="' + esc(contact.phone) + '"></label>' +

@@ -282,5 +282,7 @@ module.exports = async (req, res) => {
     console.error('[qualify] notification failed', err.message);
   }
 
-  return res.status(200).json({ ok: true, qualified: q.qualified });
+  // flagged = contact details look fake. The page then skips the Meta Lead event
+  // (so Meta does not learn from fake leads) and shows the office number.
+  return res.status(200).json({ ok: true, qualified: q.qualified, flagged: contactFlags(c).length > 0 });
 };
